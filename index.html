@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover Telegram groups and channels on TeleFast Group.">
+<title>TeleFast Group — Find. Explore. Join.</title>
+<style>
+:root{--blue:#1686e8;--navy:#10233f;--muted:#65758b;--bg:#f4f8fc;--line:#e5edf5;--green:#17a673}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1120px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.7px;color:var(--navy);text-decoration:none}.brand span{color:var(--blue)}nav{display:flex;gap:20px;align-items:center}nav a{color:#53657c;text-decoration:none;font-weight:650;font-size:14px}.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 16px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}.btn.secondary{background:#eaf4ff;color:#0875d1}.hero{background:linear-gradient(120deg,#0e6fd0,#19a5ee);color:white;padding:64px 20px 58px;text-align:center}.hero h1{font-size:clamp(32px,5vw,52px);margin:0 0 12px;letter-spacing:-1.5px}.hero p{margin:0 auto 26px;max-width:620px;color:#e5f4ff;font-size:17px}.search{max-width:680px;margin:auto;display:flex;background:#fff;padding:6px;border-radius:14px;box-shadow:0 12px 35px #064b8a44}.search input{flex:1;min-width:0;border:0;outline:0;padding:13px 14px;font-size:15px;border-radius:10px}.wrap{max-width:1120px;margin:34px auto;padding:0 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.section-head h2{margin:0;font-size:24px}.muted{color:var(--muted);font-size:14px}.chips{display:flex;gap:9px;overflow:auto;padding:2px 0 16px}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:30px;padding:9px 14px;color:#53657c;font-weight:700;cursor:pointer}.chip.active{background:#e7f3ff;border-color:#b9dcff;color:#0875d1}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 16px #173b5d08}.card-top{display:flex;gap:12px;align-items:center}.avatar{width:48px;height:48px;border-radius:14px;background:#e6f3ff;color:#0875d1;display:grid;place-items:center;font-size:21px;font-weight:850;flex:none}.card h3{font-size:16px;margin:0 0 4px}.tag{font-size:11px;font-weight:800;color:#0875d1;background:#eaf4ff;border-radius:20px;padding:5px 8px;display:inline-block}.card p{font-size:13px;line-height:1.5;color:var(--muted);min-height:40px}.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}.join{font-size:13px;padding:9px 13px}.empty{background:#fff;border:1px dashed #cbd9e8;border-radius:14px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:750}.field input,.field select,.field textarea{border:1px solid #d8e3ee;border-radius:9px;padding:11px;font:inherit;outline-color:var(--blue)}.field textarea{min-height:80px;resize:vertical}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}.notice{font-size:13px;color:var(--muted);margin-top:10px}.admin-list{display:grid;gap:10px}.pending{border:1px solid var(--line);padding:13px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.pending strong{display:block}.smallbtn{padding:8px 11px;font-size:12px}.danger{background:#fff0f0;color:#bd3434}.footer{margin-top:50px;background:#10233f;color:#d7e4f2;padding:28px 20px;text-align:center;font-size:13px}.footer strong{color:#fff}.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:10px}nav a:not(.btn){display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:48px 16px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}.nav{padding:13px 15px}.brand{font-size:19px}}
+</style></head>
+<body>
+<header><div class="nav"><a class="brand" href="#"><span>✈</span> TeleFast Group</a><nav><a href="#directory">Explore</a><a href="#submit">Add a Group</a><a href="#admin">Admin</a><a class="btn" href="#submit">Submit Listing</a></nav></div></header>
+<section class="hero"><h1>Find your Telegram community</h1><p>Discover groups and channels that match your interests. Search, explore and join in seconds.</p>
+<div class="search"><input id="search" placeholder="Search groups, channels or topics…" aria-label="Search listings"><button class="btn" id="searchBtn">Search</button></div></section>
+<main class="wrap" id="directory">
+<div class="section-head"><div><h2>Explore directory</h2><div class="muted">Browse hand-picked Telegram communities</div></div><span class="muted" id="count"></span></div>
+<div class="chips" id="filters"></div><div class="grid" id="listings"></div>
+<section id="submit" style="margin-top:44px"><div class="section-head"><div><h2>Submit your group or channel</h2><div class="muted">Listings are reviewed before appearing publicly.</div></div></div>
+<div class="panel"><form id="submitForm"><div class="formgrid">
+<div class="field"><label for="title">Group / Channel name *</label><input id="title" required maxlength="70" placeholder="e.g. Tech Updates India"></div>
+<div class="field"><label for="type">Listing type *</label><select id="type"><option>Group</option><option>Channel</option><option>Bot</option></select></div>
+<div class="field"><label for="category">Category *</label><select id="category"><option>Education</option><option>Technology</option><option>Entertainment</option><option>Business</option><option>News</option><option>Jobs</option><option>Gaming</option><option>Other</option></select></div>
+<div class="field"><label for="link">Telegram invite link *</label><input id="link" required placeholder="https://t.me/yourgroup"></div>
+<div class="field full"><label for="description">Short description *</label><textarea id="description" required maxlength="220" placeholder="Tell people what this community is about"></textarea></div>
+</div><div class="actions"><button class="btn" type="submit">Submit for review</button><span class="muted" id="submitMessage" aria-live="polite"></span></div><div class="notice">Please submit only relevant, legal and active Telegram communities. Do not submit private invite links without permission.</div></form></div></section>
+<section id="admin" style="margin-top:44px"><div class="section-head"><div><h2>Admin review panel</h2><div class="muted">Approve or reject submitted listings on this demo site.</div></div><button class="btn secondary" id="adminToggle">Open panel</button></div>
+<div class="panel hidden" id="adminPanel"><div class="notice" style="margin:0 0 14px">Demo only: submissions are stored in this browser. This is not a secure production admin login. Connect a server/database and authentication before publishing publicly.</div><div class="admin-list" id="pendingList"></div></div></section>
+</main>
+<footer class="footer"><strong>TeleFast Group</strong><br>Find. Explore. Join.<br><span>Independent directory. Telegram is a third-party service.</span></footer>
+<script>
+const seed=[
+ {id:1,title:"Daily Study & Notes",type:"Group",category:"Education",description:"Share study resources, notes and exam preparation tips.",link:"https://t.me/telegram",status:"approved"},
+ {id:2,title:"Tech & AI Updates",type:"Channel",category:"Technology",description:"Technology news, useful tools and AI updates.",link:"https://t.me/telegram",status:"approved"},
+ {id:3,title:"Jobs & Career Alerts",type:"Channel",category:"Jobs",description:"Career updates, interview preparation and job alerts.",link:"https://t.me/telegram",status:"approved"},
+ {id:4,title:"Movies & Entertainment",type:"Group",category:"Entertainment",description:"Discuss films, shows and entertainment news.",link:"https://t.me/telegram",status:"approved"},
+ {id:5,title:"Small Business Network",type:"Group",category:"Business",description:"Ideas and discussion for entrepreneurs and small businesses.",link:"https://t.me/telegram",status:"approved"},
+ {id:6,title:"Gaming Community",type:"Group",category:"Gaming",description:"Meet other gamers and discuss your favourite games.",link:"https://t.me/telegram",status:"approved"}
+];
+let entries=JSON.parse(localStorage.getItem("telefastEntries")||"null")||seed;
+let active="All";
+const cats=["All","Education","Technology","Entertainment","Business","News","Jobs","Gaming","Other"];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("telefastEntries",JSON.stringify(entries))}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderFilters(){$("filters").innerHTML=cats.map(c=>`<button class="chip ${active===c?'active':''}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()})}
+function render(){
+ renderFilters();let q=$("search").value.trim().toLowerCase();
+ let shown=entries.filter(x=>x.status==="approved"&&(active==="All"||x.category===active)&&(!q||[x.title,x.category,x.type,x.description].join(" ").toLowerCase().includes(q)));
+ $("count").textContent=shown.length+" listings";
+ $("listings").innerHTML=shown.length?shown.map(x=>`<article class="card"><div class="card-top"><div class="avatar">${safe(x.title.slice(0,1).toUpperCase())}</div><div><h3>${safe(x.title)}</h3><span class="tag">${safe(x.type)} · ${safe(x.category)}</span></div></div><p>${safe(x.description)}</p><div class="card-foot"><span class="muted">Telegram</span><a class="btn join" href="${safe(x.link)}" target="_blank" rel="noopener noreferrer">Join ↗</a></div></article>`).join(""):'<div class="empty">No listings found. Try another search or category.</div>';
+ renderPending();
+}
+$("search").addEventListener("input",render);$("searchBtn").onclick=render;
+$("submitForm").onsubmit=e=>{e.preventDefault();let link=$("link").value.trim();if(!/^https:\/\/t\.me\/[A-Za-z0-9_+\/-]+$/i.test(link)){ $("submitMessage").textContent="Please enter a valid https://t.me/ invite link.";return}
+ entries.unshift({id:Date.now(),title:$("title").value.trim(),type:$("type").value,category:$("category").value,description:$("description").value.trim(),link,status:"pending"});save();e.target.reset();$("submitMessage").textContent="Thanks! Your listing is waiting for admin approval.";render();};
+$("adminToggle").onclick=()=>{$("adminPanel").classList.toggle("hidden");$("adminToggle").textContent=$("adminPanel").classList.contains("hidden")?"Open panel":"Close panel"};
+function renderPending(){let p=entries.filter(x=>x.status==="pending");$("pendingList").innerHTML=p.length?p.map(x=>`<div class="pending"><div><strong>${safe(x.title)}</strong><span class="muted">${safe(x.type)} · ${safe(x.category)}</span></div><div class="actions"><button class="btn smallbtn" data-approve="${x.id}">Approve</button><button class="btn smallbtn danger" data-reject="${x.id}">Reject</button></div></div>`).join(""):'<div class="empty">No submissions waiting for review.</div>';
+ document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>{let x=entries.find(e=>e.id==b.dataset.approve);if(x)x.status="approved";save();render()});
+ document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>{entries=entries.filter(e=>e.id!=b.dataset.reject);save();render()});
+}
+render();
+</script></body></html>
