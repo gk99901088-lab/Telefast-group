@@ -1,67 +1,493 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Explore Telegram groups, channels and communities on TeleFast Group.">
 <title>TeleFast Group | Discover Telegram Communities</title>
+
 <style>
-:root{--blue:#1687e8;--blue2:#0869c8;--ink:#14243a;--muted:#68788d;--line:#e7edf4;--bg:#f6f9fc;--white:#fff;--mint:#e9fbf4;--shadow:0 12px 34px rgba(23,53,86,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
-.container{width:min(1160px,calc(100% - 40px));margin:auto}
-header{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:22px;font-weight:900;letter-spacing:-.8px;display:flex;align-items:center;gap:9px}.logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#1599f4,#086bc9);color:white;display:grid;place-items:center;font-size:19px;box-shadow:0 6px 14px #1687e844}.logo span:last-child{color:var(--blue)}
-.navlinks{display:flex;align-items:center;gap:26px;color:#52647a;font-size:14px;font-weight:700}.navlinks a:hover{color:var(--blue)}.btn{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:12px 18px;font-weight:800;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;box-shadow:0 7px 16px #1687e82b}.btn:hover{background:var(--blue2)}.btn.light{background:#eaf5ff;color:#0872cf;box-shadow:none}.btn.outline{background:#fff;color:var(--blue);border:1px solid #cfe5fa;box-shadow:none}
-.hero{background:radial-gradient(ellipse at 80% 10%,#36b8f5 0,transparent 36%),linear-gradient(120deg,#075bb5,#087bd7 55%,#0799df);color:#fff;padding:76px 0 82px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff20;border-radius:50%;right:-100px;bottom:-250px;box-shadow:0 0 0 45px #ffffff0a,0 0 0 90px #ffffff08}.hero-inner{position:relative;z-index:1;text-align:center;max-width:800px;margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #ffffff44;border-radius:30px;background:#ffffff17;font-size:12px;font-weight:800;letter-spacing:.5px}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.06;letter-spacing:-2px;margin:20px 0 16px}.hero p{font-size:17px;line-height:1.65;color:#e4f3ff;max-width:620px;margin:0 auto 28px}.searchbox{max-width:690px;margin:auto;background:#fff;border-radius:15px;padding:7px;display:flex;box-shadow:0 18px 42px #003b783d}.searchbox .glass{color:#8a9aae;padding:0 10px;align-self:center;font-size:20px}.searchbox input{border:0;outline:0;min-width:0;flex:1;padding:13px 6px;color:var(--ink);font-size:15px}.searchbox button{min-width:112px}.hero-note{font-size:12px;color:#d7edff;margin-top:15px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:660px;margin:34px auto 0;gap:12px}.stat{border-right:1px solid #ffffff35}.stat:last-child{border:0}.stat strong{display:block;font-size:21px}.stat span{font-size:12px;color:#d8edff}
-main{padding:46px 0 70px}.section{margin-bottom:48px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.section-head h2{font-size:25px;letter-spacing:-.6px;margin:0 0 6px}.section-head p{margin:0;color:var(--muted);font-size:14px}.textlink{color:var(--blue);font-size:13px;font-weight:800}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 12px;text-align:center;cursor:pointer;transition:.2s}.category:hover,.category.active{border-color:#9dcdf5;box-shadow:var(--shadow);transform:translateY(-2px)}.cat-icon{width:46px;height:46px;border-radius:14px;background:#edf6ff;display:grid;place-items:center;margin:0 auto 10px;font-size:22px}.category strong{font-size:12px;display:block;overflow-wrap:anywhere}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:17px}.filter{border:1px solid var(--line);background:#fff;color:#5e6f84;border-radius:30px;padding:9px 15px;font-size:13px;font-weight:750;cursor:pointer}.filter.active{background:#e8f4ff;border-color:#b9dcf8;color:#0874d2}.sort{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;color:#5e6f84;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:.2s;box-shadow:0 3px 14px #1b456408}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d2e6f8}.cardtop{display:flex;align-items:center;gap:12px}.avatar{width:50px;height:50px;display:grid;place-items:center;flex:none;border-radius:15px;background:linear-gradient(135deg,#e9f5ff,#d8edff);font-size:23px}.cardtitle{min-width:0;flex:1}.card h3{font-size:15px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:11px;color:#718198}.pill{font-size:10px;color:#0874d2;background:#edf6ff;padding:5px 8px;border-radius:20px;font-weight:800}.card p{font-size:12px;color:var(--muted);line-height:1.55;min-height:38px;margin:15px 0}.cardbottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f3f7;padding-top:13px}.members{font-size:11px;color:#8391a2}.join{padding:8px 13px;font-size:12px;border-radius:9px;box-shadow:none}.empty{grid-column:1/-1;text-align:center;padding:35px;background:#fff;border:1px dashed #cfdae6;border-radius:15px;color:var(--muted)}
-.cta{background:linear-gradient(110deg,#102d50,#174a78);color:#fff;border-radius:20px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px}.cta h2{margin:0 0 8px;font-size:23px}.cta p{margin:0;color:#c9d9e9;font-size:13px;line-height:1.5}.cta .btn{background:#fff;color:#0874d2;box-shadow:none;white-space:nowrap}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #1b456405}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#40536b}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5ee;border-radius:10px;padding:12px;background:#fff;outline-color:var(--blue);font-size:14px}.field textarea{min-height:90px;resize:vertical}.formfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.notice{font-size:11px;color:var(--muted)}.adminbox{margin-top:42px}.admin-toggle{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:10px;color:#50627a;font-weight:750;cursor:pointer}.adminpanel{margin-top:13px}.adminrow{padding:12px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;font-size:13px}.hidden{display:none!important}
-footer{background:#0d2037;color:#b9c8d9;padding:36px 0 24px}.footergrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footerbrand{color:#fff;font-size:19px;font-weight:900}.footerbrand span{color:#38a9f5}.footnote{border-top:1px solid #ffffff1b;margin-top:25px;padding-top:18px;font-size:11px;color:#8295aa}
-@media(max-width:900px){.categories{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.navlinks{gap:15px}}
-@media(max-width:600px){.container{width:min(100% - 28px,1160px)}header{height:64px}.navlinks a:not(.btn){display:none}.logo{font-size:19px}.hero{padding:54px 0 57px}.hero h1{letter-spacing:-1.3px}.hero p{font-size:14px}.searchbox{padding:5px}.searchbox input{font-size:13px}.searchbox button{min-width:auto;padding:11px 13px;font-size:12px}.stats{margin-top:27px}.stat strong{font-size:18px}.stat span{font-size:10px}.section-head h2{font-size:22px}.categories{grid-template-columns:repeat(3,1fr);gap:9px}.category{padding:13px 7px}.cat-icon{width:40px;height:40px}.cards{grid-template-columns:1fr}.card{padding:16px}.cta{padding:24px;display:block}.cta .btn{margin-top:18px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sort{margin-left:0}.adminrow{align-items:flex-start;flex-direction:column}}
-</style></head>
-<body>
-<header><div class="container nav"><a class="logo" href="#"><span class="logo-mark">✈</span> Tele<span>Fast</span> Group</a><nav class="navlinks"><a href="#categories">Categories</a><a href="#directory">Explore Groups</a><a href="#submit">How it works</a><a class="btn" href="#submit">＋ Submit Listing</a></nav></div></header>
-<section class="hero"><div class="container hero-inner"><div class="eyebrow">✦ YOUR TELEGRAM COMMUNITY FINDER</div><h1>Find your people.<br>Join your community.</h1><p>Discover Telegram groups, channels and communities for learning, work, entertainment and everything you love.</p><div class="searchbox"><span class="glass">⌕</span><input id="search" placeholder="Search groups, channels or topics..." aria-label="Search"><button class="btn" id="searchBtn">Search →</button></div><div class="hero-note">Explore communities • Find your interests • Join on Telegram</div><div class="stats"><div class="stat"><strong id="statGroups">06</strong><span>Featured listings</span></div><div class="stat"><strong>31</strong><span>Categories</span></div><div class="stat"><strong>Free</strong><span>To explore</span></div></div></div></section>
-<main class="container">
-<section class="section" id="categories"><div class="section-head"><div><h2>Browse by category</h2><p>Choose from all 31 community categories.</p></div><a class="textlink" href="#directory">View all →</a></div><div class="categories" id="categoryTiles"></div></section>
-<section class="section" id="directory"><div class="section-head"><div><h2>Explore communities</h2><p>Discover groups and channels worth joining.</p></div><span class="textlink" id="resultCount">6 listings</span></div><div class="toolbar" id="filters"></div><div class="cards" id="listings"></div></section>
-<section class="section"><div class="cta"><div><h2>Have a Telegram community?</h2><p>Share your group or channel with people who are looking for it.<br>Submit your listing for review — it's free.</p></div><a class="btn" href="#submit">＋ Add your community</a></div></section>
-<section class="section" id="submit"><div class="section-head"><div><h2>Submit your listing</h2><p>Help others discover your Telegram community.</p></div></div><div class="panel"><form id="submitForm"><div class="formgrid"><div class="field"><label for="title">Group / Channel name *</label><input id="title" required maxlength="70" placeholder="e.g. Tech Updates India"></div><div class="field"><label for="type">Listing type *</label><select id="type"><option>Group</option><option>Channel</option><option>Bot</option></select></div><div class="field"><label for="category">Category *</label><select id="category"><option>Education</option><option>Technology</option><option>Entertainment</option><option>Business</option><option>News</option><option>Jobs</option><option>Gaming</option><option>Other</option></select></div><div class="field"><label for="link">Telegram link *</label><input id="link" required placeholder="https://t.me/yourcommunity"></div><div class="field full"><label for="description">Description *</label><textarea id="description" required maxlength="220" placeholder="What is your community about?"></textarea></div></div><div class="formfoot"><button class="btn" type="submit">Submit for review →</button><span class="notice" id="submitMessage" aria-live="polite">Submissions are reviewed before they appear publicly.</span></div></form></div></section>
-<section class="adminbox"><div class="section-head"><div><h2>Admin tools</h2><p>Demo moderation controls for this browser preview.</p></div><button class="admin-toggle" id="adminToggle">Open review panel</button></div><div class="panel adminpanel hidden" id="adminPanel"><p class="notice">Demo only: submissions are saved in this browser. This is not a secure online admin panel. A shared database and protected admin login are needed before public launch.</p><div id="pendingList"></div></div></section>
-</main>
-<footer><div class="container"><div class="footergrid"><div><div class="footerbrand">✈ Tele<span>Fast</span> Group</div><p style="font-size:12px;max-width:330px;line-height:1.6">A simple directory to discover Telegram groups, channels and communities.</p></div><div style="font-size:12px;line-height:2"><a href="#categories">Categories</a><br><a href="#directory">Explore</a><br><a href="#submit">Submit a listing</a></div></div><div class="footnote">© 2026 TeleFast Group. Independent community directory. Telegram is a third-party service.</div></div></footer>
-<script>
-const seed=[
-{id:1,title:"Daily Study & Notes",type:"Group",category:"Educational_school_collage",description:"Share study resources, notes and exam preparation tips.",link:"https://t.me/telegram",status:"approved",icon:"📚"},
-{id:2,title:"Tech & AI Updates",type:"Channel",category:"Science_Technology",description:"Technology news, useful tools and AI updates.",link:"https://t.me/telegram",status:"approved",icon:"💻"},
-{id:3,title:"Jobs & Career Alerts",type:"Channel",category:"Jobs_Career_Govt_Updates",description:"Career updates, interview preparation and job alerts.",link:"https://t.me/telegram",status:"approved",icon:"💼"},
-{id:4,title:"Movies & Entertainment",type:"Group",category:"Entertainment_Masti",description:"Discuss films, shows and entertainment news.",link:"https://t.me/telegram",status:"approved",icon:"🎬"},
-{id:5,title:"Small Business Network",type:"Group",category:"Business_Advertising_Marketing",description:"Ideas and discussion for entrepreneurs and small businesses.",link:"https://t.me/telegram",status:"approved",icon:"📈"},
-{id:6,title:"Gaming Community",type:"Group",category:"Gaming_Apps",description:"Meet other gamers and discuss your favourite games.",link:"https://t.me/telegram",status:"approved",icon:"🎮"}];
-let entries=JSON.parse(localStorage.getItem("telefastEntries")||"null")||seed,active="All";
-const categories=[['Girls_Group','👭'],['18_Adult_Hot_Babes','🔞'],['Art_Design_Photography','🎨'],['Auto_Vehicle','🚗'],['Business_Advertising_Marketing','📢'],['Gaming_Apps','🎮'],['Health_Beauty_Fitness','💪'],['Comedy_Funny','😂'],['Dating_Flirting_Chatting','💬'],['Educational_school_collage','🎓'],['Entertainment_Masti','🎉'],['Family_Relationships','👨\u200d👩\u200d👧'],['Fan_Club_Celebrities','⭐'],['Fashion_Style_Clothing','👗'],['Earn_Money_Online','💰'],['Web_Series_Download','📺'],['Movies_Film_Animation','🎬'],['News_Magazines_Politics','📰'],['Sports_Live_Scorecard','🏆'],['Food_Drinks_Recipe','🍲'],['Youtuber_Channel_Link','▶️'],['Jobs_Career_Govt_Updates','💼'],['Music_Audio_Songs','🎵'],['Pets_Animals_Nature','🐾'],['Hacking_Programing','💻'],['Roleplay_Comics','🦸'],['Science_Technology','🔬'],['Shopping_Buy_Sell','🛍️'],['Social_Friendship_Community','🤝'],['Local_News_Magazine','📍'],['Travel_Local_Place','✈️']];
-const $=id=>document.getElementById(id);
-const categorySelect=$("category");
-categorySelect.innerHTML=categories.map(([name])=>`<option value="${name}">${name.replaceAll("_"," ")}</option>`).join("");
-function save(){localStorage.setItem("telefastEntries",JSON.stringify(entries))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderCategories(){$("categoryTiles").innerHTML=categories.map(([c,i])=>`<button class="category ${active===c?'active':''}" data-tile="${c}"><span class="cat-icon">${i}</span><strong>${c.replaceAll("_"," ")}</strong><small>Explore ${c.replaceAll("_"," ")}</small></button>`).join("");document.querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>{active=b.dataset.tile;render();$("directory").scrollIntoView({behavior:"smooth"})})}
-function render(){
- renderCategories();let q=$("search").value.trim().toLowerCase(),approved=entries.filter(x=>x.status==="approved");
- let shown=approved.filter(x=>(active==="All"||x.category===active)&&(!q||[x.title,x.category,x.type,x.description].join(" ").toLowerCase().includes(q)));
- $("statGroups").textContent=String(approved.length).padStart(2,"0");$("resultCount").textContent=shown.length+" listings";
- $("filters").innerHTML=["All",...categories.map(x=>x[0])].map(c=>`<button class="filter ${active===c?'active':''}" data-filter="${c}">${c.replaceAll("_"," ")}</button>`).join("");
- document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{active=b.dataset.filter;render()});
- $("listings").innerHTML=shown.length?shown.map(x=>`<article class="card"><div class="cardtop"><div class="avatar">${esc(x.icon||"✈")}</div><div class="cardtitle"><h3>${esc(x.title)}</h3><div class="meta">${esc(x.type)} community</div></div><span class="pill">${esc(x.category.replaceAll("_"," "))}</span></div><p>${esc(x.description)}</p><div class="cardbottom"><span class="members">✦ Discover on Telegram</span><a class="btn join" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Join ↗</a></div></article>`).join(""):'<div class="empty">No communities found. Try another search or category.</div>';
- renderPending()
+:root{
+--blue:#1687e8;--blue2:#0869c8;--ink:#14243a;
+--muted:#68788d;--line:#e7edf4;--bg:#f6f9fc;
+--white:#fff;--shadow:0 12px 34px rgba(23,53,86,.08)
 }
-$("search").addEventListener("input",render);$("searchBtn").onclick=()=>{render();$("directory").scrollIntoView({behavior:"smooth"})};
-$("submitForm").onsubmit=e=>{e.preventDefault();let link=$("link").value.trim();if(!/^https:\/\/t\.me\/[A-Za-z0-9_+\/-]+$/i.test(link)){$("submitMessage").textContent="Please enter a valid https://t.me/ link.";return}entries.unshift({id:Date.now(),title:$("title").value.trim(),type:$("type").value,category:$("category").value,description:$("description").value.trim(),link,status:"pending",icon:"✈"});save();e.target.reset();$("submitMessage").textContent="Thank you! Your listing is waiting for review.";render()};
-$("adminToggle").onclick=()=>{$("adminPanel").classList.toggle("hidden");$("adminToggle").textContent=$("adminPanel").classList.contains("hidden")?"Open review panel":"Close review panel"};
-function renderPending(){let p=entries.filter(x=>x.status==="pending");$("pendingList").innerHTML=p.length?p.map(x=>`<div class="adminrow"><span><b>${esc(x.title)}</b><br><span class="notice">${esc(x.type)} · ${esc(x.category.replaceAll("_"," "))}</span></span><span><button class="btn" style="padding:7px 10px;font-size:11px" data-approve="${x.id}">Approve</button> <button class="btn" style="padding:7px 10px;font-size:11px;background:#fff0f0;color:#b33;box-shadow:none" data-reject="${x.id}">Reject</button></span></div>`).join(""):'<div class="empty">No pending submissions.</div>';document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>{let x=entries.find(e=>e.id==b.dataset.approve);if(x)x.status="approved";save();render()});document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>{entries=entries.filter(e=>e.id!=b.dataset.reject);save();render()})}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+
+header{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:22px;font-weight:900;display:flex;align-items:center;gap:9px}
+.logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#1599f4,#086bc9);color:white;display:grid;place-items:center}
+.logo span:last-child{color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:26px;color:#52647a;font-size:14px;font-weight:700}
+.btn{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:12px 18px;font-weight:800;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer}
+.btn:hover{background:var(--blue2)}
+
+.hero{background:radial-gradient(ellipse at 80% 10%,#36b8f5 0,transparent 36%),linear-gradient(120deg,#075bb5,#087bd7 55%,#0799df);color:#fff;padding:76px 0 82px;overflow:hidden}
+.hero-inner{text-align:center;max-width:800px;margin:auto}
+.eyebrow{display:inline-block;padding:7px 12px;border:1px solid #ffffff44;border-radius:30px;background:#ffffff17;font-size:12px;font-weight:800}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.06;letter-spacing:-2px;margin:20px 0 16px}
+.hero p{font-size:17px;line-height:1.65;color:#e4f3ff;max-width:620px;margin:0 auto 28px}
+.searchbox{max-width:690px;margin:auto;background:#fff;border-radius:15px;padding:7px;display:flex}
+.searchbox input{border:0;outline:0;min-width:0;flex:1;padding:13px;color:var(--ink)}
+.hero-note{font-size:12px;color:#d7edff;margin-top:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:660px;margin:34px auto 0;gap:12px}
+.stat{border-right:1px solid #ffffff35}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:21px}
+.stat span{font-size:12px;color:#d8edff}
+
+main{padding:46px 0 70px}
+.section{margin-bottom:48px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.section-head h2{font-size:25px;margin:0 0 6px}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+.textlink{color:var(--blue);font-size:13px;font-weight:800}
+
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.category{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 12px;text-align:center;cursor:pointer;transition:.2s}
+.category:hover,.category.active{border-color:#9dcdf5;box-shadow:var(--shadow);transform:translateY(-2px)}
+.cat-icon{width:46px;height:46px;border-radius:14px;background:#edf6ff;display:grid;place-items:center;margin:0 auto 10px;font-size:22px}
+.category strong{font-size:12px;display:block;overflow-wrap:anywhere}
+.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:17px}
+.filter{border:1px solid var(--line);background:#fff;color:#5e6f84;border-radius:30px;padding:9px 15px;font-size:13px;font-weight:750;cursor:pointer}
+.filter.active{background:#e8f4ff;border-color:#b9dcf8;color:#0874d2}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px #1b456408}
+.cardtop{display:flex;align-items:center;gap:12px}
+.avatar{width:50px;height:50px;display:grid;place-items:center;flex:none;border-radius:15px;background:linear-gradient(135deg,#e9f5ff,#d8edff);font-size:23px}
+.cardtitle{min-width:0;flex:1}
+.card h3{font-size:15px;margin:0 0 5px;overflow-wrap:anywhere}
+.meta{font-size:11px;color:#718198}
+.pill{font-size:10px;color:#0874d2;background:#edf6ff;padding:5px 8px;border-radius:20px;font-weight:800}
+.card p{font-size:12px;color:var(--muted);line-height:1.55;min-height:38px;margin:15px 0}
+.cardbottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f3f7;padding-top:13px}
+.members{font-size:11px;color:#8391a2}
+.join{padding:8px 13px;font-size:12px;border-radius:9px}
+.empty{grid-column:1/-1;text-align:center;padding:35px;background:#fff;border:1px dashed #cfdae6;border-radius:15px;color:var(--muted)}
+
+.cta{background:linear-gradient(110deg,#102d50,#174a78);color:#fff;border-radius:20px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cta h2{margin:0 0 8px;font-size:23px}
+.cta p{margin:0;color:#c9d9e9;font-size:13px;line-height:1.5}
+.cta .btn{background:#fff;color:#0874d2}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #1b456405}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;color:#40536b}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dce5ee;border-radius:10px;padding:12px;background:#fff;outline-color:var(--blue);font-size:14px}
+.field textarea{min-height:90px;resize:vertical}
+.formfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.notice{font-size:12px;color:var(--muted)}
+footer{background:#0d2037;color:#b9c8d9;padding:36px 0 24px}
+.footergrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footerbrand{color:#fff;font-size:19px;font-weight:900}
+.footerbrand span{color:#38a9f5}
+.footnote{border-top:1px solid #ffffff1b;margin-top:25px;padding-top:18px;font-size:11px;color:#8295aa}
+
+@media(max-width:900px){
+.categories{grid-template-columns:repeat(3,1fr)}
+.cards{grid-template-columns:repeat(2,1fr)}
+.navlinks{gap:15px}
+}
+@media(max-width:600px){
+.container{width:calc(100% - 28px)}
+header{height:64px}
+.navlinks a:not(.btn){display:none}
+.logo{font-size:19px}
+.hero{padding:54px 0 57px}
+.hero h1{letter-spacing:-1.3px}
+.hero p{font-size:14px}
+.searchbox{padding:5px}
+.searchbox input{font-size:13px}
+.searchbox button{padding:11px 13px;font-size:12px}
+.categories{grid-template-columns:repeat(3,1fr);gap:9px}
+.category{padding:13px 7px}
+.cat-icon{width:40px;height:40px}
+.cards{grid-template-columns:1fr}
+.card{padding:16px}
+.cta{padding:24px;display:block}
+.cta .btn{margin-top:18px}
+.formgrid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a class="logo" href="#"><span class="logo-mark">✈</span> Tele<span>Fast</span> Group</a>
+<nav class="navlinks">
+<a href="#categories">Categories</a>
+<a href="#directory">Explore Groups</a>
+<a href="#submit">How it works</a>
+<a class="btn" href="#submit">＋ Submit Listing</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-inner">
+<div class="eyebrow">✦ YOUR TELEGRAM COMMUNITY FINDER</div>
+<h1>Find your people.<br>Join your community.</h1>
+<p>Discover Telegram groups, channels and communities for learning, work, entertainment and everything you love.</p>
+<div class="searchbox">
+<input id="search" placeholder="Search groups, channels or topics..." aria-label="Search">
+<button class="btn" id="searchBtn">Search →</button>
+</div>
+<div class="hero-note">Explore communities • Find your interests • Join on Telegram</div>
+<div class="stats">
+<div class="stat"><strong id="statGroups">00</strong><span>Approved listings</span></div>
+<div class="stat"><strong>31</strong><span>Categories</span></div>
+<div class="stat"><strong>Free</strong><span>To explore</span></div>
+</div>
+</div>
+</section>
+
+<main class="container">
+
+<section class="section" id="categories">
+<div class="section-head">
+<div><h2>Browse by category</h2><p>Choose from all 31 community categories.</p></div>
+<a class="textlink" href="#directory">View all →</a>
+</div>
+<div class="categories" id="categoryTiles"></div>
+</section>
+
+<section class="section" id="directory">
+<div class="section-head">
+<div><h2>Explore communities</h2><p>Discover groups and channels worth joining.</p></div>
+<span class="textlink" id="resultCount">Loading...</span>
+</div>
+<div class="toolbar" id="filters"></div>
+<div class="cards" id="listings">
+<div class="empty">Loading communities...</div>
+</div>
+</section>
+
+<section class="section">
+<div class="cta">
+<div>
+<h2>Have a Telegram community?</h2>
+<p>Share your group or channel with people who are looking for it.<br>Submit your listing for review — it's free.</p>
+</div>
+<a class="btn" href="#submit">＋ Add your community</a>
+</div>
+</section>
+
+<section class="section" id="submit">
+<div class="section-head">
+<div><h2>Submit your listing</h2><p>Help others discover your Telegram community.</p></div>
+</div>
+<div class="panel">
+<form id="submitForm">
+<div class="formgrid">
+
+<div class="field">
+<label for="title">Group / Channel name *</label>
+<input id="title" required maxlength="70" placeholder="e.g. Tech Updates India">
+</div>
+
+<div class="field">
+<label for="type">Listing type *</label>
+<select id="type">
+<option>Group</option>
+<option>Channel</option>
+<option>Bot</option>
+</select>
+</div>
+
+<div class="field">
+<label for="category">Category *</label>
+<select id="category" required></select>
+</div>
+
+<div class="field">
+<label for="link">Telegram link *</label>
+<input id="link" required placeholder="https://t.me/yourcommunity">
+</div>
+
+<div class="field full">
+<label for="description">Description *</label>
+<textarea id="description" required maxlength="220" placeholder="What is your community about?"></textarea>
+</div>
+
+</div>
+<div class="formfoot">
+<button class="btn" id="submitButton" type="submit">Submit for review →</button>
+<span class="notice" id="submitMessage">Submissions are reviewed before they appear publicly.</span>
+</div>
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footergrid">
+<div>
+<div class="footerbrand">✈ Tele<span>Fast</span> Group</div>
+<p style="font-size:12px;max-width:330px;line-height:1.6">A simple directory to discover Telegram groups, channels and communities.</p>
+</div>
+<div style="font-size:12px;line-height:2">
+<a href="#categories">Categories</a><br>
+<a href="#directory">Explore</a><br>
+<a href="#submit">Submit a listing</a>
+</div>
+</div>
+<div class="footnote">© 2026 TeleFast Group. Independent community directory. Telegram is a third-party service.</div>
+</div>
+</footer>
+
+<script>
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://xkaieukvvctvzpbaddkb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_libPuF3hGgGxeMmPIut2cw_UQRy0Ugk";
+
+const API = SUPABASE_URL + "/rest/v1/listings";
+
+const categories = [
+['Girls_Group','👭'],
+['18_Adult_Hot_Babes','🔞'],
+['Art_Design_Photography','🎨'],
+['Auto_Vehicle','🚗'],
+['Business_Advertising_Marketing','📢'],
+['Gaming_Apps','🎮'],
+['Health_Beauty_Fitness','💪'],
+['Comedy_Funny','😂'],
+['Dating_Flirting_Chatting','💬'],
+['Educational_school_collage','🎓'],
+['Entertainment_Masti','🎉'],
+['Family_Relationships','👨‍👩‍👧'],
+['Fan_Club_Celebrities','⭐'],
+['Fashion_Style_Clothing','👗'],
+['Earn_Money_Online','💰'],
+['Web_Series_Download','📺'],
+['Movies_Film_Animation','🎬'],
+['News_Magazines_Politics','📰'],
+['Sports_Live_Scorecard','🏆'],
+['Food_Drinks_Recipe','🍲'],
+['Youtuber_Channel_Link','▶️'],
+['Jobs_Career_Govt_Updates','💼'],
+['Music_Audio_Songs','🎵'],
+['Pets_Animals_Nature','🐾'],
+['Hacking_Programing','💻'],
+['Roleplay_Comics','🦸'],
+['Science_Technology','🔬'],
+['Shopping_Buy_Sell','🛍️'],
+['Social_Friendship_Community','🤝'],
+['Local_News_Magazine','📍'],
+['Travel_Local_Place','✈️']
+];
+
+const $ = id => document.getElementById(id);
+
+let entries = [];
+let active = "All";
+
+function esc(value){
+return String(value ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function categoryName(value){
+return String(value || "").replaceAll("_"," ");
+}
+
+function headers(){
+return {
+"apikey": SUPABASE_KEY,
+"Authorization": "Bearer " + SUPABASE_KEY,
+"Content-Type": "application/json"
+};
+}
+
+// LOAD ONLY APPROVED LISTINGS
+async function loadListings(){
+$("listings").innerHTML = '<div class="empty">Loading communities...</div>';
+
+try{
+const response = await fetch(
+API + "?select=id,group_name,telegram_link,description,category,listing_type,status&status=eq.approved&order=created_at.desc",
+{headers:headers()}
+);
+
+if(!response.ok){
+throw new Error("Database error: " + response.status);
+}
+
+const data = await response.json();
+
+entries = data.map(x=>({
+id:x.id,
+title:x.group_name,
+link:x.telegram_link,
+description:x.description || "",
+category:x.category,
+type:x.listing_type || "Group",
+status:x.status,
+icon:"✈"
+}));
+
 render();
-</script></body></html>
+
+}catch(error){
+console.error(error);
+$("listings").innerHTML =
+'<div class="empty">Unable to load communities. Please refresh the page or try again later.</div>';
+$("resultCount").textContent = "Connection error";
+}
+}
+
+// DISPLAY ALL CATEGORIES
+function renderCategories(){
+$("categoryTiles").innerHTML = categories.map(([c,i])=>
+`<button class="category ${active===c?'active':''}" data-tile="${esc(c)}">
+<span class="cat-icon">${i}</span>
+<strong>${esc(categoryName(c))}</strong>
+<small>Explore ${esc(categoryName(c))}</small>
+</button>`
+).join("");
+
+document.querySelectorAll("[data-tile]").forEach(button=>{
+button.onclick=()=>{
+active=button.dataset.tile;
+render();
+$("directory").scrollIntoView({behavior:"smooth"});
+};
+});
+}
+
+// DISPLAY LISTINGS AND SEARCH
+function render(){
+renderCategories();
+
+const q=$("search").value.trim().toLowerCase();
+
+const shown=entries.filter(x=>
+(active==="All" || x.category===active) &&
+(!q || [x.title,x.category,x.type,x.description].join(" ").toLowerCase().includes(q))
+);
+
+$("statGroups").textContent=String(entries.length).padStart(2,"0");
+$("resultCount").textContent=shown.length+" listings";
+
+$("filters").innerHTML=["All",...categories.map(x=>x[0])].map(c=>
+`<button class="filter ${active===c?'active':''}" data-filter="${esc(c)}">${esc(categoryName(c))}</button>`
+).join("");
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+button.onclick=()=>{
+active=button.dataset.filter;
+render();
+};
+});
+
+$("listings").innerHTML=shown.length ? shown.map(x=>
+`<article class="card">
+<div class="cardtop">
+<div class="avatar">${esc(x.icon)}</div>
+<div class="cardtitle">
+<h3>${esc(x.title)}</h3>
+<div class="meta">${esc(x.type)} community</div>
+</div>
+<span class="pill">${esc(categoryName(x.category))}</span>
+</div>
+<p>${esc(x.description)}</p>
+<div class="cardbottom">
+<span class="members">✦ Discover on Telegram</span>
+<a class="btn join" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">Join ↗</a>
+</div>
+</article>`
+).join("") :
+'<div class="empty">No communities found. Try another search or category.</div>';
+}
+
+// SEARCH
+$("search").addEventListener("input",render);
+
+$("searchBtn").onclick=()=>{
+render();
+$("directory").scrollIntoView({behavior:"smooth"});
+};
+
+// SUBMIT LISTING TO SUPABASE
+$("submitForm").onsubmit=async function(e){
+e.preventDefault();
+
+const title=$("title").value.trim();
+const type=$("type").value;
+const category=$("category").value;
+const link=$("link").value.trim();
+const description=$("description").value.trim();
+
+if(!/^https:\/\/t\.me\/[A-Za-z0-9_+\/-]+\/?$/i.test(link)){
+$("submitMessage").textContent="Please enter a valid Telegram link starting with https://t.me/";
+return;
+}
+
+const button=$("submitButton");
+button.disabled=true;
+button.textContent="Submitting...";
+$("submitMessage").textContent="Please wait...";
+
+try{
+const response=await fetch(API,{
+method:"POST",
+headers:{
+...headers(),
+"Prefer":"return=minimal"
+},
+body:JSON.stringify({
+group_name:title,
+telegram_link:link,
+description:description,
+category:category,
+listing_type:type,
+status:"pending"
+})
+});
+
+if(!response.ok){
+const errorText=await response.text();
+throw new Error(errorText || "Submission failed");
+}
+
+this.reset();
+$("submitMessage").textContent="Thank you! Your listing has been submitted and is waiting for admin approval.";
+
+}catch(error){
+console.error(error);
+$("submitMessage").textContent="Submission failed. Please try again. " + error.message;
+}finally{
+button.disabled=false;
+button.textContent="Submit for review →";
+}
+};
+
+// INITIALIZE
+categories.forEach(([name])=>{
+$("category").innerHTML +=
+`<option value="${esc(name)}">${esc(categoryName(name))}</option>`;
+});
+
+renderCategories();
+loadListings();
+
+</script>
+</body>
+</html>
