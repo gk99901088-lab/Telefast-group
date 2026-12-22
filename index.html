@@ -322,7 +322,7 @@ $("listings").innerHTML = '<div class="empty">Loading communities...</div>';
 
 try{
 const response = await fetch(
-API + "?select=id,group_name,telegram_link,description,category,listing_type,status&status=eq.approved&order=created_at.desc",
+API + "?select=id,group_name,telegram_link,description,category,listing_type,%22Status%22&%22Status%22=eq.approved&order=created_at.desc",
 {headers:headers()}
 );
 
@@ -339,7 +339,7 @@ link:x.telegram_link,
 description:x.description || "",
 category:x.category,
 type:x.listing_type || "Group",
-status:x.status,
+status:x.Status,
 icon:"✈"
 }));
 
@@ -458,7 +458,7 @@ telegram_link:link,
 description:description,
 category:category,
 listing_type:type,
-status:"pending"
+"Status":"pending"
 })
 });
 
