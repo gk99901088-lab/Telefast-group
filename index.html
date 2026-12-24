@@ -360,7 +360,7 @@ $("resultCount").textContent = "Connection error";
 
 // DISPLAY ALL CATEGORIES
 function renderCategories(){
-$("categoryTiles").innerHTML = categories.map(([c,i])=>
+$("categoryTiles").innerHTML = [['All','▦'],...categories].map(([c,i])=>
 `<button class="category ${active===c?'active':''}" data-tile="${esc(c)}">
 <span class="cat-icon">${i}</span>
 <strong>${esc(categoryName(c))}</strong>
