@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeleFast Group - Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#172033;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#167eeb,#0751b5);color:white;padding:22px 16px}
+header h2{margin:0}
+.container{max-width:1000px;margin:25px auto;padding:0 14px}
+.panel{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 20px #152b4615;margin-bottom:20px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd5e2;border-radius:8px;font-size:15px}
+button{border:0;border-radius:8px;padding:11px 15px;background:#167eeb;color:white;font-weight:bold;cursor:pointer;margin:4px}
+button:disabled{opacity:.5}
+.green{background:#159957}
+.red{background:#dc3545}
+.gray{background:#64748b}
+.card{border:1px solid #e1e7ef;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 8px}
+.meta{font-size:13px;color:#667085;margin:7px 0}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+#dashboard,#logoutBtn{display:none}
+#message{padding:10px;border-radius:8px;margin-top:12px;display:none}
+a{color:#167eeb;word-break:break-all}
+.badge{background:#fff1d6;color:#8a5700;padding:5px 9px;border-radius:20px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>TeleFast Group</h2>
+<p>Administrator Dashboard</p>
+</header>
+
+<div class="container">
+
+<section class="panel" id="loginPanel">
+<h2>Admin Login</h2>
+<form id="loginForm">
+<label>Email Address</label>
+<input id="email" type="email" required placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" required placeholder="Admin password">
+<button type="submit" id="loginBtn">Login</button>
+</form>
+<div id="message"></div>
+</section>
+
+<section id="dashboard">
+<div class="panel">
+<h2>Admin Dashboard</h2>
+<p>Manage your Telegram listings.</p>
+<button class="gray" onclick="loadListings()">Refresh Listings</button>
+<button class="red" id="logoutBtn" onclick="logout()">Logout</button>
+<div id="stats"></div>
+</div>
+
+<div class="panel">
+<h2>All Listings</h2>
+<div id="listings">Loading...</div>
+</div>
+</section>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://xkaieukvvctvzpbaddkb.supabase.co";
+
+// Yahan apni existing sb_publishable_ key paste karein.
+const SUPABASE_KEY = "sb_publishable_libPuF3hGgGxeMmPIut2cw_UQRy0Ugk";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function message(text,isError=false){
+ const box=$("message");
+ box.textContent=text;
+ box.style.display="block";
+ box.style.background=isError?"#ffe8e8":"#e5f8ed";
+ box.style.color=isError?"#b42318":"#067647";
+}
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+async function verifyAdmin(){
+ const {data,error}=await db.rpc("is_admin");
+ if(error) throw error;
+ if(data!==true) throw new Error("Aapka account Admin nahi hai.");
+}
+
+async function showDashboard(){
+ await verifyAdmin();
+ $("loginPanel").style.display="none";
+ $("dashboard").style.display="block";
+ $("logoutBtn").style.display="inline-block";
+ await loadListings();
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ $("loginBtn").disabled=true;
+ try{
+  const {error}=await db.auth.signInWithPassword({
+   email:$("email").value.trim(),
+   password:$("password").value
+  });
+  if(error) throw error;
+  await showDashboard();
+ }catch(err){
+  await db.auth.signOut();
+  message(err.message,true);
+ }finally{
+  $("loginBtn").disabled=false;
+ }
+});
+
+async function loadListings(){
+ $("listings").textContent="Loading...";
+ try{
+  await verifyAdmin();
+  const {data,error}=await db.from("listings")
+   .select("*").order("created_at",{ascending:false});
+  if(error) throw error;
+
+  $("stats").textContent="Total Listings: "+data.length+
+   " | Pending: "+data.filter(x=>String(x[Object.keys(x).find(k=>k.toLowerCase()==="status")]||"").toLowerCase()==="pending").length;
+
+  if(!data.length){
+   $("listings").textContent="No listings found.";
+   return;
+  }
+
+  $("listings").innerHTML=data.map(row=>{
+   const statusKey=Object.keys(row).find(k=>k.toLowerCase()==="status");
+   const status=statusKey?row[statusKey]:"Unknown";
+   return `
+   <div class="card">
+    <h3>${esc(row.group_name)}</h3>
+    <div class="meta">${esc(row.listing_type)} | ${esc(row.category)}</div>
+    <p>${esc(row.description)}</p>
+    <p><a href="${esc(row.telegram_link)}" target="_blank" rel="noopener">Open Telegram Link</a></p>
+    <p>Status: <span class="badge">${esc(status)}</span></p>
+    <div class="actions">
+     <button class="green" onclick="changeStatus(${Number(row.id)},'approved')">Approve</button>
+     <button class="red" onclick="changeStatus(${Number(row.id)},'rejected')">Reject</button>
+     <button class="gray" onclick="editListing(${Number(row.id)})">Edit</button>
+     <button class="red" onclick="deleteListing(${Number(row.id)})">Delete</button>
+    </div>
+   </div>`;
+  }).join("");
+ }catch(err){
+  $("listings").textContent="Error: "+err.message;
+ }
+}
+
+async function changeStatus(id,status){
+ if(!confirm("Listing ka status "+status+" karna hai?")) return;
+ try{
+  await verifyAdmin();
+  const {error}=await db.from("listings")
+   .update({[await getStatusColumn()]:status}).eq("id",id);
+  if(error) throw error;
+  alert("Status updated successfully.");
+  await loadListings();
+ }catch(err){alert(err.message);}
+}
+
+let statusColumn=null;
+async function getStatusColumn(){
+ if(statusColumn) return statusColumn;
+ const {data,error}=await db.from("listings").select("*").limit(1);
+ if(error) throw error;
+ if(!data.length) throw new Error("Status column check nahi ho saka.");
+ statusColumn=Object.keys(data[0]).find(k=>k.toLowerCase()==="status");
+ if(!statusColumn) throw new Error("Status column nahi mila.");
+ return statusColumn;
+}
+
+async function editListing(id){
+ try{
+  await verifyAdmin();
+  const {data,error}=await db.from("listings").select("*").eq("id",id).single();
+  if(error) throw error;
+
+  const name=prompt("Group / Channel Name:",data.group_name);
+  if(name===null) return;
+  const link=prompt("Telegram Link:",data.telegram_link);
+  if(link===null) return;
+  const description=prompt("Description:",data.description||"");
+  if(description===null) return;
+  const category=prompt("Category:",data.category||"");
+  if(category===null) return;
+
+  const {error:updateError}=await db.from("listings").update({
+   group_name:name.trim(),
+   telegram_link:link.trim(),
+   description:description.trim(),
+   category:category.trim()
+  }).eq("id",id);
+
+  if(updateError) throw updateError;
+  alert("Listing updated.");
+  await loadListings();
+ }catch(err){alert(err.message);}
+}
+
+async function deleteListing(id){
+ if(!confirm("Kya aap is listing ko permanently delete karna chahte hain?")) return;
+ try{
+  await verifyAdmin();
+  const {error}=await db.from("listings").delete().eq("id",id);
+  if(error) throw error;
+  alert("Listing deleted.");
+  await loadListings();
+ }catch(err){alert(err.message);}
+}
+
+async function logout(){
+ await db.auth.signOut();
+ $("dashboard").style.display="none";
+ $("loginPanel").style.display="block";
+ $("logoutBtn").style.display="none";
+}
+
+(async()=>{
+ try{
+  const {data}=await db.auth.getSession();
+  if(data.session) await showDashboard();
+ }catch(err){
+  await db.auth.signOut();
+  message(err.message,true);
+ }
+})();
+</script>
+</body>
+</html>
