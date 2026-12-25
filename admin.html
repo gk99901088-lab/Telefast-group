@@ -320,6 +320,47 @@ async function logout(){
  new MutationObserver(addPins).observe(list,{childList:true});
  addPins();
 })();
+</script><script>
+(()=>{
+ const list=document.getElementById("listings");
+ const bar=list.previousElementSibling;
+ const empty=list.nextElementSibling;
+ let on=false;
+
+ const btn=document.createElement("button");
+ btn.type="button";
+ btn.className="gray";
+ const note=document.createElement("p");
+ bar.after(btn,note);
+
+ function update(){
+  let total=0;
+  list.querySelectorAll(".card").forEach(card=>{
+   const pin=card.querySelector(".pin");
+   const pinned=!!pin&&pin.textContent.includes("Unpin");
+   if(pinned) total++;
+   if(on) card.style.display=pinned?"":"none";
+  });
+  btn.textContent="📌 Pinned ("+total+")";
+  note.textContent=on&&!total?"Koi pinned listing nahi hai.":"";
+  if(on){
+   empty.textContent="";
+   btn.className="";
+   bar.querySelectorAll("button").forEach(b=>b.className="gray");
+  }
+ }
+
+ btn.onclick=()=>{on=true;update();};
+ bar.addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON") return;
+  on=false;
+  btn.className="gray";
+  note.textContent="";
+ });
+
+ new MutationObserver(update).observe(list,{childList:true,subtree:true});
+ update();
+})();
 </script>
 </body>
 </html>
