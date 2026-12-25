@@ -284,6 +284,42 @@ async function logout(){
  new MutationObserver(apply).observe(list,{childList:true});
  apply();
 })();
+</script><script>
+(()=>{
+ const list=document.getElementById("listings");
+
+ async function addPins(){
+  if(!list.querySelector(".card")) return;
+  const {data,error}=await db.from("listings").select("id,is_pinned");
+  if(error){alert(error.message);return;}
+  const pinned=new Set(data.filter(x=>x.is_pinned).map(x=>x.id));
+
+  list.querySelectorAll(".card").forEach(card=>{
+   const status=card.querySelector(".badge").textContent.trim().toLowerCase();
+   if(status!=="approved"||card.querySelector(".pin")) return;
+   const id=Number(card.querySelector(".actions .gray").getAttribute("onclick").match(/\d+/)[0]);
+   const on=pinned.has(id);
+   const b=document.createElement("button");
+   b.type="button";
+   b.className="pin";
+   b.textContent=on?"📌 Unpin":"📌 Pin";
+   b.onclick=async()=>{
+    b.disabled=true;
+    const {data,error}=await db.from("listings").update({is_pinned:!on}).eq("id",id).select("id");
+    if(error||!data.length){
+     alert(error?error.message:"Update nahi hua.");
+     b.disabled=false;
+     return;
+    }
+    await loadListings();
+   };
+   card.querySelector(".actions").appendChild(b);
+  });
+ }
+
+ new MutationObserver(addPins).observe(list,{childList:true});
+ addPins();
+})();
 </script>
 </body>
 </html>
