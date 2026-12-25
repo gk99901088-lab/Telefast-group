@@ -241,6 +241,49 @@ async function logout(){
   message(err.message,true);
  }
 })();
+ </script>
+<script>
+(()=>{
+ const list=document.getElementById("listings");
+ const names={pending:"Pending",approved:"Approved",rejected:"Rejected"};
+ let tab="pending";
+
+ const bar=document.createElement("div");
+ bar.className="actions";
+ list.before(bar);
+ const empty=document.createElement("p");
+ list.after(empty);
+
+ Object.keys(names).forEach(key=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.dataset.tab=key;
+  b.onclick=()=>{tab=key;apply();};
+  bar.appendChild(b);
+ });
+
+ function apply(){
+  const count={pending:0,approved:0,rejected:0};
+  const cards=list.querySelectorAll(".card");
+  cards.forEach(card=>{
+   const raw=card.querySelector(".badge").textContent.trim().toLowerCase();
+   const status=raw in count?raw:"pending";
+   count[status]++;
+   card.style.display=status===tab?"":"none";
+   card.querySelector(".actions .green").style.display=status==="approved"?"none":"";
+   card.querySelector(".actions .red").style.display=status==="rejected"?"none":"";
+  });
+  bar.querySelectorAll("button").forEach(b=>{
+   const key=b.dataset.tab;
+   b.textContent=names[key]+" ("+count[key]+")";
+   b.className=key===tab?"":"gray";
+  });
+  empty.textContent=cards.length&&!count[tab]?"Is section mein koi listing nahi hai.":"";
+ }
+
+ new MutationObserver(apply).observe(list,{childList:true});
+ apply();
+})();
 </script>
 </body>
 </html>
