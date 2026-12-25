@@ -327,7 +327,7 @@ $("listings").innerHTML = '<div class="empty">Loading communities...</div>';
 
 try{
 const response = await fetch(
-API + "?select=id,group_name,telegram_link,description,category,listing_type,%22Status%22&%22Status%22=eq.approved&order=created_at.desc",
+API + "?select=id,group_name,telegram_link,description,category,listing_type,%22Status%22&%22Status%22=eq.approved&order=is_pinned.desc,created_at.desc",
 {headers:headers()}
 );
 
